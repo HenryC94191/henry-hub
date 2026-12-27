@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #fff9e8;
+  --foreground: #1c1a3a;
+  --card: #ffffff;
+  --card-foreground: #1c1a3a;
+  --primary: #ff3d7f;
+  --primary-foreground: #ffffff;
+  --accent: #36d1f0;
+  --accent-foreground: #1c1a3a;
+  --muted: #f1ead3;
+  --muted-foreground: #5b5878;
+  --border: #1c1a3a;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --radius-lg: var(--radius);
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.sticker {
+  border: 3px solid var(--border);
+  box-shadow: 5px 5px 0 0 var(--border);
+}
+
+.sticker-press {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.sticker-press:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 var(--border);
+}
+
+.sticker-press:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 0 var(--border);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in,
+  .sticker-press {
+    animation: none;
+    transition: none;
+  }
+}
